@@ -68,11 +68,16 @@ overscroll skipped most of the Quick Assessment instructions; re-do required a f
 
 When a form asks for a **Share** link (not the browser URL):
 
-1. Create the chat, open **… → Share** (or the share control).
-2. Proof is the **toast** (~2 s, e.g. "Public link copied") and/or the clipboard — look / read clipboard **immediately**.
+1. **New chat + unique prompt every time.** Never reuse a prompt (or near-copy) from another account **or** a prior
+   run on the same account. Operator hard rule (65912, 2026-11-27): same Manhattan hotel prompt on a second Storm King
+   account forced a full redo.
+2. Create the chat, open **… → Share** (or the share control). Avoid **Claim offer** (upsell) near the top-right —
+   it is easy to hit instead of Share.
+3. Proof is the **toast** (~2 s, e.g. "Public link copied") and/or the clipboard — look / read clipboard **immediately**.
    A click that "looked" like it failed often still copied; do not ask the operator until toast + clipboard are checked.
-3. Open/verify `https://chatgpt.com/share/...` (or that product's share host) before pasting into the form.
-4. Never paste the ordinary browser address-bar URL for the chat.
+4. Open/verify `https://chatgpt.com/share/...` (or that product's share host) before pasting into the form.
+5. Never paste the ordinary browser address-bar URL for the chat.
+6. If Share stays unreachable after two clean tries: ask the operator to click Share once and paste the link; then verify.
 
 ## Free-text answers — punctuation
 
@@ -92,3 +97,7 @@ a redo was required after dashes appeared in the evaluation.
   no dashes) → Account & Data Consent → Languages → Availability → Submit. Plan shifted when reload returned to
   About and when step labels did not match early guesses. Submit redirected to **Projects** dashboard (~40 min).
   Misses absorbed above: share-toast proof, no overscroll, no em/en dash, pause on mouse take.
+- **Live (host 65912, 2026-11-27):** Same Storm King form, stop **before Submit** for review (~26 min). Forced redo
+  after reused Manhattan prompt; unique balcony-garden chat + operator-provided share
+  `chatgpt.com/share/6b09e213-…`. Share UI kept colliding with Claim offer. English $65/hr; Availability filled;
+  Submit left untouched until bye.

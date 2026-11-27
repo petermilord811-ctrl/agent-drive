@@ -277,6 +277,7 @@ Hard-won lessons from real runs. Read before improvising; most of these cost rea
 - **Fix / other machines:** `node scripts/install-cursor-plugin.js` then Reload Window. `--check` verifies the logo path and MCP server path.
 - The MCP row may still show Cursor's plug glyph for local plugins; that is separate from the plugin header icon.
 
-## Handshake / multi-page interest forms (host 83423, 2026-11-27)
-- Full procedure (share-toast proof, no overscroll, no em/en dash, submit may redirect): 
+## Handshake / multi-page interest forms (hosts 83423 + 65912, 2026-11-27)
+- Full procedure (unique ChatGPT prompt every run, share-toast proof, no overscroll, no em/en dash,
+  Share≠Claim offer, submit may redirect / stop-before-submit for review):
   [skills/complete-a-survey/](../../skills/complete-a-survey/README.md).
