@@ -276,3 +276,7 @@ Hard-won lessons from real runs. Read before improvising; most of these cost rea
 - **Local plugin `logo` must be a relative path** (`assets/logo.png`). A `data:` URI or `https://` URL is dropped for `~/.cursor/plugins/local` installs — Customize shows the cube instead of ScreenMirror.
 - **Fix / other machines:** `node scripts/install-cursor-plugin.js` then Reload Window. `--check` verifies the logo path and MCP server path.
 - The MCP row may still show Cursor's plug glyph for local plugins; that is separate from the plugin header icon.
+
+## Handshake / multi-page interest forms (host 83423, 2026-11-27)
+- Full procedure (share-toast proof, no overscroll, no em/en dash, submit may redirect): 
+  [skills/complete-a-survey/](../../skills/complete-a-survey/README.md).
