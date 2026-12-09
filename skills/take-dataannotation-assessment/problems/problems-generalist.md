@@ -3,10 +3,10 @@
 ### Bank
 
 - **captureStatus:** verified
-- **Captured:** 2026-11-07 · refreshed 2026-11-08 (Instructions, Q1, Q6) host 34123
+- **Captured:** 2026-11-07 · refreshed 2026-11-08 (Instructions, Q1, Q6) host 34123 · re-verified 2026-12-09 host 39753 (Steps 1–14 checked 1-by-1 with full scroll; all content identical)
 - **Leaves:** 14 · `assets/generalist/sidebar-inventory.json`
 - **Rule:** never Submit while fetching
-- **Assessment:** Starter Assessment v313.0 / General Starter Assessment
+- **Assessment:** Starter Assessment v328.0 (was v313.0) / General Starter Assessment
 
 ### Role
 

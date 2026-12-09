@@ -3,7 +3,7 @@
 ### Bank
 
 - **captureStatus:** verified
-- **Captured:** 2026-11-07 · scroll + sidebar re-audit 2026-11-08 host 34123
+- **Captured:** 2026-11-07 · scroll + sidebar re-audit 2026-11-08 host 34123 · re-verified 2026-12-09 host 39753 (11 steps, Q1–Q5, Coding Exercise, Verify URL verbatim match)
 - **Leaves:** 11 · `assets/software-engineer/sidebar-inventory.json`
 - **Gaps:** Q5 pseudocode case (radio did not switch; do not Submit)
 - **Rule:** never Submit while fetching · MCQ Write-in often below fold (`scroll-complete`)

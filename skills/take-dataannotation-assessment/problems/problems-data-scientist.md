@@ -3,9 +3,9 @@
 ### Bank
 
 - **captureStatus:** verified
-- **Captured:** 2026-11-08 host **99588** · verified on **34123**
-- **Verified:** 2026-11-10 · operator (Q4 digit spot-check matched; Section 3 / meaningful live; no blocking gaps)
-- **Leaves:** 7 · `assets/data-scientist/leaf-inventory.json`
+- **Captured:** 2026-11-08 host **99588** · verified on **34123** · re-verified 2026-12-09 host **39753**
+- **Verified:** 2026-12-09 · host 39753 (now paginated into **16 sidebar steps** vs 7 grouped leaves; Haiku 5.5 confirmed live; Q1 chart, Q2 polynomial AICc/BIC, Q3 prompt+rubrics, Q4 C001–C027 dataset & A/B/C, Section 3, and optional comments all match verbatim)
+- **Leaves:** 7 grouped (16 paginated sidebar steps as of 2026-12-09) · `assets/data-scientist/leaf-inventory.json`
 - **Gaps:** none
 - **Rule:** never Submit while fetching
 
