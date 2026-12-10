@@ -315,7 +315,7 @@ async function main() {
       const hum = await relayApi('/api/humanize', {
         text,
         mode: arg('humanize-mode', 'quality'),
-        style: 'standard',
+        style: arg('humanize-style', 'simple'),
         ultra: false,
       });
       if (hum && typeof hum.text === 'string' && hum.text.trim()) {
