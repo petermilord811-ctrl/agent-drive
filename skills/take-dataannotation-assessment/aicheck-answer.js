@@ -310,9 +310,11 @@ async function main() {
     let changed = false;
 
     if (doHumanize && !dryRun && ai > maxAi) {
+      // quality = natural, plain sentences (balanced/bypass produced strange wording
+      // like "far more preferable" and "hence"). Re-check Meaning and Quality after.
       const hum = await relayApi('/api/humanize', {
         text,
-        mode: 'balanced',
+        mode: arg('humanize-mode', 'quality'),
         style: 'standard',
         ultra: false,
       });
