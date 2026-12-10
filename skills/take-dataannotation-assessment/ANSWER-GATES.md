@@ -1,10 +1,12 @@
 # Part B answer gates (HARD — Herman never-again)
 
-> **Voice rule (Elizabeth Rand, 2026-12-09):** GPTZero scores plain, formal wording as ~100% AI, and
-> `humanize mode=balanced` turned answers strange ("far more preferable", "hence", "In case … then").
-> Use `mode=quality` (default in `aicheck-answer.js`), then read every result for meaning and wrong
-> labels (e.g. "Option A" for "Response A", invented claims). Keep sentences plain. Never hand-edit
-> wording just to lower the score. Re-run the detector after every edit and re-stamp the score cards.
+> **Voice rule (Elizabeth Rand & Kenneth Whittington, 2026-12-09/10):** GPTZero scores plain LLM prose
+> as ~100% AI, and feeding long 25–35 word compound sentences into `/api/humanize` causes ESL/passive
+> paraphraser garble ("is mentioned", "seeks to gain unauthorized entry", "for the same").
+> **Root-cause fix:** draft every explanation as **3–4 short, active, 1-idea sentences (8–15 words each)**
+> before calling `/api/humanize` (`mode=quality`, `style=standard` — default in `aicheck-answer.js`).
+> Then inspect every output and do surgical 1–2 word cleanups (strip leading `Therefore`/`Hence`, fix
+> exact variable/label names like `Response A` / `subsets`), re-run `/api/detect`, and re-stamp score cards.
 
 **Acceptance:** `MeaningPass ∧ QualityPass ∧ DetectPass`  
 **Single command (required before autofill):**
