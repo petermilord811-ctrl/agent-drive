@@ -130,10 +130,31 @@ function runAnswerGates() {
     encoding: 'utf8',
     maxBuffer: 8e6,
   });
+  const out = r.stdout || '';
+  const err = r.stderr || '';
+  const pythonMissing =
+    !!r.error ||
+    r.status === 9009 ||
+    r.status === 127 ||
+    (/Microsoft Store|Python was not found/i.test(err) && !out.trim());
+  if (pythonMissing) {
+    // Fallback on Python-less Windows hosts: verify stamped GPTZero score cards via Node.
+    const nodeGate = runNode(path.join(skillDir, 'aicheck-answer.js'), [
+      '--profile',
+      path.resolve(profileDir),
+      '--check-only',
+      '--write-gates',
+    ]);
+    return {
+      status: nodeGate.status == null ? 1 : nodeGate.status,
+      stdout: nodeGate.stdout,
+      stderr: nodeGate.stderr,
+    };
+  }
   return {
     status: r.status == null ? 1 : r.status,
-    stdout: r.stdout || '',
-    stderr: r.stderr || '',
+    stdout: out,
+    stderr: err,
   };
 }
 

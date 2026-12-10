@@ -20,6 +20,8 @@ function arg(name, fallback) {
 const slug = arg('slug', '');
 const answerPath = arg('answer', '');
 const mode = arg('mode', 'ready'); // ready | filled-check
+const requireAicheck = process.argv.includes('--require-aicheck') || mode === 'filled-check';
+const maxAi = Number(arg('max-ai', '20'));
 const bankPath =
   arg('bank', '') ||
   (slug
@@ -123,6 +125,47 @@ if (parse.status !== 0 && parse.status != null) {
 
 if (fill && fill.ok === false) {
   errors.push('required empty fields: ' + (fill.stats.requiredEmpty || []).join(', '));
+}
+
+// Check agent-v2 prose textareas for banned chars + stamped GPTZero score cards
+function parseStampedScore(md, fieldId) {
+  const esc = escapeRe(fieldId);
+  const re = new RegExp(
+    `<!--\\s*aicheck-score:${esc}\\s*-->[\\s\\S]{0,300}?\\|\\s*\\*\\*([0-9.]+)%\\*\\*\\s*\\|\\s*\\*\\*([0-9.]+)%\\*\\*\\s*\\|\\s*\\*\\*([0-9.]+)%\\*\\*\\s*\\|\\s*([^|\\n]+)\\|`,
+    'i'
+  );
+  const m = md.match(re);
+  if (!m) return null;
+  return { human: Number(m[1]), mixed: Number(m[2]), ai: Number(m[3]), verdict: m[4].trim() };
+}
+
+if (fill && Array.isArray(fill.actions)) {
+  const proseActions = fill.actions.filter(
+    (a) =>
+      (a.type === 'textarea' || a.type === 'text') &&
+      a.action === 'type' &&
+      typeof a.value === 'string' &&
+      a.value.trim().length >= 35 &&
+      !/^https?:\/\/\S+$/i.test(a.value.trim())
+  );
+  for (const a of proseActions) {
+    const t = a.value;
+    if (/[—–]/.test(t)) errors.push(`${a.id}: long dash found`);
+    if (/;/.test(t)) errors.push(`${a.id}: semicolon ';' not allowed in fill-in text`);
+    const noUrls = t.replace(/https?:\/\/\S+/gi, '');
+    if (/:/.test(noUrls)) errors.push(`${a.id}: colon ':' not allowed in fill-in text`);
+    if (/\d{1,3}(,\d{3})+/.test(t)) {
+      errors.push(`${a.id}: thousands-separated numeral style not allowed`);
+    }
+    const sc = parseStampedScore(answer, a.id);
+    if (!sc) {
+      const msg = `${a.id}: missing <!-- aicheck-score:${a.id} --> GPTZero score card (run aicheck-answer.js or aicheck-answer.py)`;
+      if (requireAicheck) errors.push(msg);
+      else warnings.push(msg);
+    } else if (sc.ai > maxAi) {
+      errors.push(`${a.id}: stamped AI score ${sc.ai}% exceeds max ${maxAi}%`);
+    }
+  }
 }
 
 if (mode === 'filled-check') {

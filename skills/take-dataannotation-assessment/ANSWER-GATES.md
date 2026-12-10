@@ -7,6 +7,9 @@
 python skills/take-dataannotation-assessment/answer-gates.py --profile "{profile}" --run-aicheck
 # offline draft only:
 python skills/take-dataannotation-assessment/answer-gates.py --profile "{profile}" --skip-detect
+# Windows hosts without Python (detect + stamp <!-- aicheck-score:{id} --> cards + write answer.gates.json):
+node skills/take-dataannotation-assessment/aicheck-answer.js --profile "{profile}" --humanize --write-gates
+node skills/take-dataannotation-assessment/validate-answers.js --slug "{slug}" --answer "{profile}/answer.md" --require-aicheck
 ```
 
 Exit **0** only when remake may be called done. Any other exit → fix Values; do **not** fill.

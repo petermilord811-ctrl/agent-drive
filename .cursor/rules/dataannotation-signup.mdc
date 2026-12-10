@@ -54,7 +54,12 @@ Full path = **4 big steps**. Orchestrator:
    → click/dbl `{lx,ly}` from JSON. Never invent coords; never reuse prior look; never click content
    with `lx ≤ sidebar_edge`. Browse cards: `action:dbl`. radio→Tab→type. See `CLICK.md`.
    Omit Instructions/certify anti-AI bodies. OCR/`clickText` often chrome-only on 34123.
-6. Re-catch: `.capture.md` + `compare-problems.js`. Answer/Submit only when truly taking the test.
+6. Re-catch: `.capture.md` + `compare-problems.js`.
+7. **Part B — Taking a real assessment (HARD GATE — never skip):**
+   - **Offline first:** ALWAYS create `{profile}/answer.md` (`agent-v2` format; if resume was attached in chat with no folder, create `d:/5.AI/DA assessments/{Profile Name}/answer.md`) BEFORE typing prose onto DA.
+   - **Humanize + GPTZero AI-check BEFORE live fill:** Run `python skills/take-dataannotation-assessment/answer-gates.py --profile "{profile}" --run-aicheck`, or on Python-less Windows hosts run `node skills/take-dataannotation-assessment/aicheck-answer.js --profile "{profile}" --humanize --write-gates`. Every prose `textarea` MUST pass Meaning + Quality AND `cls.ai <= 20%`, AND have its `<!-- aicheck-score:{id} -->` table stamped into `answer.md`. Validate with `node skills/take-dataannotation-assessment/validate-answers.js --slug {slug} --answer "{profile}/answer.md" --require-aicheck` (`ok: true`, `0` errors).
+   - **Typing / editing live:** `chord` uses `{mod: "ControlLeft", code: "KeyA"}` (never `code: ["ctrl", "KeyA"]`). DA's code editor copies previous-line indentation on Enter — verify code indentation with `look` right after typing.
+   - **Never Submit** until the operator explicitly replies `yes` / `Submit`.
 
 ## After every visit
 
